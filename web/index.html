@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>KairoAI</title>
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KairoAI">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="/icons/splash/1170x2532-dark.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1170x2532-light.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1179x2556-dark.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1179x2556-light.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1284x2778-dark.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1284x2778-light.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1290x2796-dark.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1290x2796-light.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1125x2436-dark.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1125x2436-light.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/icons/splash/828x1792-dark.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/icons/splash/828x1792-light.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/icons/splash/750x1334-dark.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/icons/splash/750x1334-light.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1242x2688-dark.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/icons/splash/1242x2688-light.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="stylesheet" href="/style.css?v=44">
+</head>
+<body>
+<button id="updBar" class="updbar" hidden>New version available — tap to update</button>
+<div id="ptr" class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/></svg></div>
+<div id="installBar" class="installbar" hidden><span class="mark"></span><span id="installTxt">Install KairoAI for the full app experience</span><button id="installGo">Install</button><button id="installX" class="ix" aria-label="Dismiss">✕</button></div>
+<div id="splash"><span class="mark big"></span></div>
+
+<section id="login" hidden>
+  <form id="loginForm" autocomplete="on">
+    <span class="mark big logo"></span>
+    <h1>KairoAI</h1>
+    <p id="loginSub" class="muted">Sign in to KairoAI</p>
+    <input id="un" type="text" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <input id="em" type="email" placeholder="Gmail address" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" hidden>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <input id="pw2" type="password" placeholder="Confirm password" autocomplete="new-password" hidden>
+    <p id="pwHint" class="hint" hidden></p>
+    <input id="inv" type="text" placeholder="Invite code (only if required)" autocomplete="off" hidden>
+    <button id="loginGo" type="submit">Sign in</button>
+    <p id="loginErr" class="err"></p>
+    <button id="modeToggle" type="button" class="ghost">New here? Create an account</button>
+  </form>
+  <form id="codeForm" hidden autocomplete="off">
+    <span class="mark big logo"></span>
+    <h1>Check your email</h1>
+    <p class="muted">We sent a 6-digit code to <b id="codeTo"></b>. It expires in 10 minutes.</p>
+    <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="••••••" class="code-in">
+    <button id="codeGo" type="submit">Verify &amp; create account</button>
+    <p id="codeErr" class="err"></p>
+    <button id="codeResend" type="button" class="ghost">Resend code</button>
+    <button id="codeBack" type="button" class="ghost">Use a different email</button>
+  </form>
+</section>
+
+<div id="wall" aria-hidden="true"></div>
+<section id="lockScreen" hidden aria-label="KairoAI is locked">
+  <div class="lkbox"><span class="mark mid"></span><h2>KairoAI is locked</h2>
+    <button id="lkFace" class="lkbtn"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3V2H5a3 3 0 0 0-3 3v3zm16 0h2V5a3 3 0 0 0-3-3h-3v2h3a1 1 0 0 1 1 1zM4 16H2v3a3 3 0 0 0 3 3h3v-2H5a1 1 0 0 1-1-1zm16 0v3a1 1 0 0 1-1 1h-3v2h3a3 3 0 0 0 3-3v-3zM8 9h2v2H8zm6 0h2v2h-2zm-3 0h2v4h-2zm-2.5 6.2 1.3-1.3a3 3 0 0 0 4.4 0l1.3 1.3a4.8 4.8 0 0 1-7 0z"/></svg>Unlock with Face ID</button>
+    <form id="lkPwForm"><input id="lkPw" type="password" placeholder="Or enter your password" autocomplete="current-password"><button class="small" type="submit">Unlock</button></form>
+    <p id="lkErr" class="err"></p>
+  </div>
+</section>
+<section id="app" hidden>
+  <aside id="drawer">
+    <div class="dbrand"><span class="mark logo"></span><b>KairoAI</b></div>
+    <div class="dtop">
+      <button id="acctBtn" class="acct" aria-haspopup="menu" aria-label="Account menu"><span id="avatar" class="avatar">S</span><span id="acctName">Owner</span><svg class="caret" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5z"/></svg></button>
+      <button id="drawerX" class="dclose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m13.6 12-5-5L10 5.6l6.4 6.4-6.4 6.4L8.6 17z"/></svg></button>
+      <div id="acctMenu" class="popmenu" role="menu" hidden>
+        <button id="acctSettings" role="menuitem">Settings</button>
+        <button id="acctReminders" role="menuitem">Reminders</button>
+        <button id="acctLogout" role="menuitem" class="danger-t">Log out</button>
+      </div>
+    </div>
+    <nav class="dnav">
+      <button id="remBtn" class="navrow"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8z"/></svg>Reminders</button>
+      <button id="kbBtn" class="navrow"><svg viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8zm10 14H4V8h16z"/></svg>Knowledge</button>
+      <button id="appsBtn" class="navrow owner-only"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>Apps</button>
+      <button id="adminBtn" class="navrow owner-only"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm0 10h6c-.5 3.9-3 7.3-6 8.3zm0 0H6V6.3l6-2.2z"/></svg>Admin</button>
+      <a id="adminConsole" href="/admin" class="navrow owner-only"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h12v2H3zm0 6h18v2H3zm16-7 3 2-3 2z"/></svg>Admin console</a>
+    </nav>
+    <div class="dseg"><button id="segChats" class="on">Chats</button><button id="segAsst"><span class="asst-ic">✦</span> Assistant</button></div>
+    <ul id="chatList" class="chatlist"><li class="cempty">No saved chats yet</li></ul>
+    <div hidden><ul id="remPreview"></ul><ul id="factPreview"></ul></div>
+    <div class="dbar">
+      <button id="setBtn2" class="dcirc" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+      <label class="dsearch"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg><input id="chatSearch" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search"></label>
+      <button id="newChat2" class="dnew" aria-label="New chat"><svg viewBox="0 0 24 24"><path d="M4 17.2V20h2.8l8.3-8.3-2.8-2.8zm15.7-9.5a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0l-1.6 1.6 2.8 2.8z"/><path d="M4 22h16v-1.5H4z" opacity=".0"/></svg></button>
+    </div>
+  </aside>
+  <div id="chatMenu" class="sheetmenu" hidden>
+    <div class="smtitle" id="chatMenuTitle"></div>
+    <button id="cmRename">Rename</button>
+    <button id="cmDelete" class="danger-t">Delete</button>
+    <button id="cmCancel">Cancel</button>
+  </div>
+  <div id="main">
+    <header>
+      <button id="menuBtn" class="tb-circ only-mobile" aria-label="Open chats"><svg viewBox="0 0 24 24"><path d="M4 6.2h16v1.6H4zm0 5h16v1.6H4zm0 5h16v1.6H4z"/></svg></button>
+      <span id="status" hidden>online</span>
+      <div class="tb-pill">
+        <button id="privBtn" aria-label="Private chat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7.5 4.5 6 10H3v1.6h18V10h-3l-1.5-5.5c-.2-.7-.9-1-1.5-.8L12 4.8l-3-1.1c-.6-.2-1.3.1-1.5.8zM7 13a3.5 3.5 0 1 0 3.4 4.3c.5-.3 1-.4 1.6-.4s1.1.1 1.6.4A3.5 3.5 0 1 0 17 13a3.5 3.5 0 0 0-3.2 2.1 5 5 0 0 0-3.6 0A3.5 3.5 0 0 0 7 13zm0 1.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zm10 0a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z"/></svg></button>
+        <button id="moreBtn" aria-label="More" aria-haspopup="menu"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>
+        <div id="moreMenu" class="popmenu" role="menu" hidden>
+          <button id="mmRename" role="menuitem">Rename chat</button>
+          <button id="mmShare" role="menuitem">Share chat</button>
+          <button id="setBtn" role="menuitem">Settings</button>
+          <button id="mmDelete" role="menuitem" class="danger-t">Delete chat</button>
+        </div>
+      </div>
+    </header>
+    <main id="msgs" aria-live="polite"></main>
+    <div class="composer">
+      <div id="attach" hidden><span id="attachName"></span><button id="attachX" class="icon sm" aria-label="Remove">✕</button></div>
+      <div class="pill gbox">
+        <input id="file" type="file" accept="image/*,.heic,.heif,application/pdf,text/*,.csv,.xlsx,audio/*" hidden>
+        <input id="camIn" type="file" accept="image/*" capture="environment" hidden><input id="photoIn" type="file" accept="image/*,.heic,.heif" hidden><input id="anyIn" type="file" hidden>
+        <div id="plusMenu" class="plusmenu" hidden role="menu">
+          <button data-a="cam" role="menuitem"><i><svg viewBox="0 0 24 24"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></i>Camera</button>
+          <button data-a="photo" role="menuitem"><i><svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v10.6l3.5-3.5 3 3 4.5-4.5 3 3V5zm10 1.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></i>Photos</button>
+          <button data-a="file" role="menuitem"><i><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4.5 4.5 0 0 1-9 0V5a3 3 0 0 1 6 0v10.5a1.5 1.5 0 0 1-3 0V6H9v9.5a3 3 0 0 0 6 0V5a4.5 4.5 0 0 0-9 0v12.5a6 6 0 0 0 12 0V6z"/></svg></i>Files</button>
+          <button data-a="image" role="menuitem"><i><svg viewBox="0 0 24 24"><path d="M19 2l1 2.6L22.6 5 20 6l-1 2.6L18 6l-2.6-1L18 4zM5 5h8v2H5v10.6l3.5-3.5 3 3 4.5-4.5 3 3V11h2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></i>Create image</button>
+          <button data-a="think" role="menuitemcheckbox"><i><svg viewBox="0 0 24 24"><path d="M9 2a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 3 6 3 3 0 0 0 5 1V3a3 3 0 0 0-2-1zm6 0a3 3 0 0 0-2 1v18a3 3 0 0 0 5-1 4 4 0 0 0 3-6 4 4 0 0 0-2-7 4 4 0 0 0-4-4z"/></svg></i>Think harder<span class="pmchk"></span></button>
+        </div>
+        <textarea id="input" rows="1" placeholder="Ask Anything" enterkeyhint="send"></textarea>
+        <div class="grow">
+          <button id="fileBtn" class="gcirc" aria-label="Attach photo or file"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button>
+          <button id="modeBtn" class="gpill" aria-label="Answer mode"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span id="modeLbl">Fast</span></button>
+          <span id="thinkChip" class="thinkchip" hidden>🧠 Think ✕</span><span class="gsp"></span>
+          <button id="micBtn" class="gcirc" aria-label="Dictate"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1a7 7 0 0 0 6-6.9z"/></svg></button>
+          <button id="voiceBtn" class="speakbtn" aria-label="Speak – voice mode"><svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zm4-3h2v10H7zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/></svg>Speak</button>
+          <button id="sendBtn" class="sendw" aria-label="Send" disabled hidden><svg viewBox="0 0 24 24"><path d="M12 4 5 11l1.4 1.4L11 7.8V20h2V7.8l4.6 4.6L19 11z"/></svg></button>
+        </div>
+      </div>
+      <button id="toBottom" class="tobottom" aria-label="Scroll to bottom" hidden><svg viewBox="0 0 24 24"><path d="m7.4 8.6 4.6 4.6 4.6-4.6L18 10l-6 6-6-6z"/></svg></button>
+      <div class="hint">KairoAI can make mistakes. Check important info.</div>
+    </div>
+  </div>
+  <div id="dscrim" hidden></div>
+</section>
+<section id="voiceScreen" hidden aria-label="Voice mode">
+  <div class="vtoastrow"><div id="vState" class="vtoast" role="status"></div></div>
+  <div class="vrow4">
+    <button id="vCam" class="vpill" aria-label="Take a photo"><svg viewBox="0 0 24 24"><path d="M4 6h11a2 2 0 0 1 2 2v2.5l4-3v9l-4-3V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v8h11V8z"/></svg></button>
+    <button id="vSpk" class="vpill" aria-label="Speaker on/off"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm2 2h2.8L10 8.8v6.4L7.8 13H5zm11.5 1A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+    <button id="vMute" class="vpill" aria-label="Mute microphone"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1a7 7 0 0 0 6-6.9z"/></svg><i class="vdots"><i></i><i></i><i></i><i></i><i></i></i></button>
+    <button id="vSet" class="vpill" aria-label="Voice settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+  </div>
+  <div class="vrow2">
+    <div class="vask"><button id="vPlus" class="gcirc" aria-label="Attach">+</button><input id="vInput" type="text" placeholder="Type a message…" enterkeyhint="send" autocomplete="off"><button id="vSend" class="vsend" aria-label="Send" hidden><svg viewBox="0 0 24 24"><path d="M12 4 5 11l1.4 1.4L11 7.8V20h2V7.8l4.6 4.6L19 11z"/></svg></button></div>
+    <button id="vStop" class="vhang" aria-label="End voice mode"><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85a1 1 0 0 1-1.41-.02L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.47a1 1 0 0 1-1.41.02 11.3 11.3 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg></button>
+  </div>
+  <input id="vCamFile" type="file" accept="image/*" capture="environment" hidden><input id="vAnyFile" type="file" hidden>
+  <div hidden><button id="vLang"></button><span id="vEngine"></span><button id="vClose"></button><button id="vOrb"></button><div id="vYou"></div><div id="vBot"></div></div>
+</section>
+
+<div id="scrim" hidden></div>
+<section id="sheet" class="sheet" hidden>
+  <div class="grab"></div>
+  <h2>Settings</h2>
+  <div class="group">
+    <div class="row"><span>Auto voice replies</span><label class="switch"><input id="voiceOn" type="checkbox"><i></i></label></div>
+    <div class="row"><span>Natural HD voice in voice mode</span><label class="switch"><input id="hdVoice" type="checkbox"><i></i></label></div>
+    <div class="label">Voice</div>
+    <div id="voices" class="voices"></div>
+  </div>
+  <div class="group">
+    <div class="label">Appearance</div>
+    <div class="row"><span>Background</span></div>
+    <div id="apSw" class="apsw"></div>
+    <div class="row"><span>Wallpaper</span></div>
+    <div id="apWall" class="apwall"></div>
+    <input id="apFile" type="file" accept="image/*" hidden>
+    <div class="row"><span>Blur</span><input id="apBlur" type="range" min="0" max="24" step="1"></div>
+    <div class="row"><span>Dim</span><input id="apDim" type="range" min="0" max="85" step="1"></div>
+    <div class="row"><span></span><button id="apReset" class="small">Reset to default</button></div>
+  </div>
+  <div class="group">
+    <div class="label">Privacy</div>
+    <div class="row"><span>Face ID / fingerprint lock</span><label class="switch"><input id="lockOn" type="checkbox"><i></i></label></div>
+    <div class="row"><span>Lock after</span><select id="lockAfter" style="flex:0 0 150px"><option value="0">Immediately</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option></select></div>
+    <div class="row"><span>Hide message previews in notifications</span><label class="switch"><input id="hidePrev" type="checkbox"><i></i></label></div>
+    <div id="lockHint" class="muted small"></div>
+    <div class="row" style="flex-wrap:wrap;justify-content:flex-start;gap:6px;margin-top:10px"><button id="outAll" class="small">Sign out all devices</button><button id="delChats" class="small danger-t">Delete my chats</button><button id="delAcct" class="small danger-t user-only">Delete my account</button></div>
+  </div>
+  <div class="group">
+    <div class="label">Notifications</div>
+    <div class="row"><span>Notify me when a reply or file is ready</span><label class="switch"><input id="pushOn" type="checkbox"><i></i></label></div>
+    <div id="pushHint" class="muted small"></div>
+    <div class="row"><button id="pushTestBtn" class="ghost small">Send test notification</button><span id="pushTestRes" class="muted small"></span></div>
+  </div>
+  <div class="group user-only"><div class="label">Your usage</div><div id="myUsage"></div></div>
+  <div class="group owner-only">
+    <div class="label">Access (owner)</div>
+    <div class="row"><span>Sign-up mode</span><select id="accessMode" style="flex:0 0 150px"><option value="open">Open</option><option value="approval">Approval</option><option value="invite">Invite only</option></select></div>
+    <div class="row"><span>Messages per user / day</span><input id="userCap" type="number" min="0" class="num"></div>
+    <div class="row"><span>All users / day</span><input id="globalCap" type="number" min="0" class="num"></div>
+    <div id="userCount" class="muted small"></div>
+  </div>
+  <div class="group owner-only">
+    <div class="label">Model</div>
+    <div class="row"><select id="modelTask"></select><input id="modelName" list="modelList" placeholder="model"><datalist id="modelList">
+      <option value="gemini-3.5-flash-lite"><option value="gemini-flash-lite-latest"><option value="gemini-3.8-flash"><option value="gemini-3.1-pro-preview"><option value="gemini-2.5-flash"></datalist>
+      <button id="modelSave" class="small">Save</button></div>
+  </div>
+  <div class="group owner-only">
+    <div class="label">Usage today</div>
+    <div id="usage"></div>
+    <div class="row"><span>Daily cap (tokens, 0 = none)</span><input id="cap" type="number" min="0" step="10000" class="num"></div>
+  </div>
+  <div class="group"><div class="row"><span>Knowledge, rules &amp; accuracy</span><button id="kbOpen" class="small">Open</button></div></div>
+  <div class="group">
+    <div class="label">Memory</div>
+    <ul id="facts" class="list"></ul>
+    <div class="row"><input id="factIn" placeholder="Remember something…"><button id="factAdd" class="small">Add</button></div>
+  </div>
+  <button id="logout" class="danger">Sign out</button>
+</section>
+<section id="remSheet" class="sheet" hidden>
+  <div class="grab"></div>
+  <h2>Reminders</h2>
+  <ul id="rems" class="list"></ul>
+  <p class="muted small">Tip: type “remind me tomorrow at 9am to…” or “/remind 2h …”.</p>
+</section>
+<section id="adminSheet" class="sheet" hidden>
+  <div class="grab"></div>
+  <h2>Admin</h2>
+  <div class="astats" id="aStats"></div>
+  <div class="group">
+    <div class="label">Settings</div>
+    <div class="row"><span>Open sign-up</span><label class="switch"><input id="aSignup" type="checkbox"><i></i></label></div>
+    <div class="row"><span>Default messages / day (new users)</span><input id="aDefault" type="number" min="0" class="num"></div>
+    <div class="row"><span>Overall cap / day (all users)</span><input id="aGlobal" type="number" min="0" class="num"></div>
+  </div>
+  <div class="group">
+    <div class="label">Push notification</div>
+    <div class="row"><input id="aPushTitle" placeholder="Title (KairoAI)"></div>
+    <div class="row"><input id="aPushBody" placeholder="Message"></div>
+    <div class="row"><button id="aPushTest" class="small">Test to me</button><button id="aPushAll" class="small">Send to everyone</button></div>
+    <div id="aPushRes" class="muted small"></div>
+  </div>
+  <div class="group"><div class="label" id="aUsersLabel">Users</div><div id="aUsers"></div></div>
+  <div id="aErr" class="err"></div>
+</section>
+<section id="kbSheet" class="sheet" hidden>
+  <div class="grab"></div>
+  <h2>Knowledge</h2>
+  <p class="muted small">Teach KairoAI from your own sources. It looks things up here before answering and cites them. Private to you<span class="owner-only"> – tick “shared” to make a source available to every user</span>.</p>
+  <div class="group">
+    <div class="row"><span>🎯 Accuracy mode</span><label class="switch"><input id="accOn" type="checkbox"><i></i></label></div>
+    <div class="muted small">Prefers live sources, cross-checks key facts, cites sources with fetch time, says when it isn't sure and adds a confidence note.</div>
+  </div>
+  <div class="group">
+    <div class="label">Add a source</div>
+    <div class="row"><input id="kbUrl" type="url" inputmode="url" placeholder="Paste a link (web page, YouTube…)"><button id="kbLearn" class="small">Learn</button></div>
+    <div class="row kbopts"><label><input id="kbSite" type="checkbox"> whole small site</label><label class="owner-only"><input id="kbShared" type="checkbox"> shared</label>
+      <button id="kbFileBtn" class="ghost small">Upload file</button><input id="kbFile" type="file" accept=".pdf,.docx,.xlsx,.csv,.txt,.md,image/*,.heic" hidden></div>
+    <div id="kbMsg" class="muted small"></div>
+  </div>
+  <div class="group"><div class="label">Sources <span id="kbEngine" class="muted small"></span></div><ul id="kbList" class="list"></ul></div>
+  <div class="group">
+    <div class="label">Rules from your feedback</div>
+    <ul id="ruleList" class="list"></ul>
+    <div class="row"><input id="ruleIn" placeholder="e.g. Keep answers under 5 lines"><button id="ruleAdd" class="small">Add</button></div>
+    <div class="muted small">Tip: say “from now on…” or “don't do that again” in chat.</div>
+  </div>
+</section>
+<section id="srcSheet" class="sheet" hidden>
+  <div class="grab"></div>
+  <h2>Sources</h2>
+  <ol id="srcList" class="srclist"></ol>
+</section>
+<section id="appsSheet" class="sheet" hidden>
+  <div class="grab"></div>
+  <h2>Apps</h2>
+  <p class="muted small">Link apps so KairoAI can use them. Reading is automatic; anything that sends, posts, pays or deletes always asks you to confirm first.</p>
+  <div id="appGrid" class="appgrid"></div>
+</section>
+<section id="appSheet" class="sheet" hidden>
+  <div class="grab"></div>
+  <div class="apphead"><span id="appGlyph" class="tile"></span><div><h2 id="appName"></h2><div id="appState" class="muted small"></div></div></div>
+  <p id="appHelp" class="muted small"></p>
+  <form id="appForm" class="group" autocomplete="off"></form>
+  <div id="appTools" class="group" hidden><div class="label">Tools</div><ul id="toolList" class="list"></ul></div>
+  <button id="appDisconnect" class="danger" hidden>Disconnect and delete token</button>
+  <button id="appBack" class="ghost">Back to apps</button>
+</section>
+<div id="igSheet" class="igsheet" hidden><div class="igcard" role="dialog" aria-label="Create image">
+  <div class="ighead"><b>Create image</b><button id="igX" class="igx" aria-label="Close">✕</button></div>
+  <textarea id="igPrompt" rows="3" maxlength="900" placeholder="Describe the photo you want… e.g. a golden retriever on a beach at sunset"></textarea>
+  <div class="igsizes" role="radiogroup"><button data-s="square" class="on">◻︎ Square</button><button data-s="portrait">▯ Portrait</button><button data-s="landscape">▭ Landscape</button></div>
+  <p class="ignote">Photorealistic by default — mention a style (anime, watercolour, 3D…) to change it.</p>
+  <button id="igGo" class="iggo">Create</button></div></div>
+<script src="/app.js?v=44"></script>
+
+</body>
+</html>

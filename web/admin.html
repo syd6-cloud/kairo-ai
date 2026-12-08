@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000">
+<title>KairoAI Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/material-darker.css">
+<link rel="stylesheet" href="/admin.css?v=1">
+</head><body>
+<header class="top glass"><a href="/" class="back" aria-label="Back to KairoAI">‹</a><b>Admin</b><span class="pill">Owner</span></header>
+<nav id="tabs" class="tabs glass">
+  <button data-t="settings" class="on">Settings</button><button data-t="prompt">Instructions</button><button data-t="memory">Learning</button>
+  <button data-t="apps">Connectors</button><button data-t="code">Code</button><button data-t="logs">Logs</button>
+</nav>
+<main>
+<section id="t-settings" class="tab on">
+  <div class="card glass"><h2>Live settings</h2><p class="muted">Saved to the database; the bot reads them on the next message.</p><div id="setList"></div><button id="setSave" class="btn">Save settings</button></div>
+  <div class="card glass"><div class="row2"><h2>Pending sign-ups</h2><button id="suBtn" class="btn ghost sm">Refresh</button></div><p class="muted">Codes waiting to be entered (only shown while valid; cleared on restart, so ask them to tap Resend).</p><div id="suList"></div></div>
+  <div class="card glass"><h2>Environment &amp; secrets</h2><p class="muted">Secrets are never shown. Type a new value to replace one. Most need a restart.</p><div id="envList"></div></div>
+</section>
+<section id="t-prompt" class="tab">
+  <div class="seg"><button data-sp="chats" class="on">Chats</button><button data-sp="assistant">Assistant</button></div>
+  <div class="card glass"><h2>Rule blocks</h2><p class="muted">Added to the system prompt for this space, in order.</p><div id="blkList"></div>
+    <div class="row2"><button id="blkAdd" class="btn ghost">+ Add block</button><button id="blkSave" class="btn">Save</button></div></div>
+  <div class="card glass"><h2>Built-in rules <small class="muted">(read-only)</small></h2><pre id="builtin" class="pre"></pre></div>
+  <div class="card glass"><h2>Full assembled prompt <small id="pvLen" class="muted"></small></h2><button id="pvBtn" class="btn ghost">Refresh preview</button><pre id="pv" class="pre tall"></pre></div>
+</section>
+<section id="t-memory" class="tab">
+  <div class="card glass"><h2>Teach KairoAI</h2><input id="tTitle" placeholder="Title (optional)"><textarea id="tText" rows="5" placeholder="Paste knowledge to add to the knowledge base…"></textarea><button id="tGo" class="btn">Teach</button></div>
+  <div class="card glass"><h2>Remembered facts</h2><div id="factList"></div><div class="add"><input id="factNew" placeholder="Add a fact…"><button id="factAdd" class="btn sm">Add</button></div></div>
+  <div class="card glass"><h2>Learned preferences</h2><div id="ruleList"></div><div class="add"><input id="ruleNew" placeholder="Add a preference…"><button id="ruleAdd" class="btn sm">Add</button></div></div>
+  <div class="card glass"><h2>Knowledge base documents</h2><div id="docList"></div></div>
+</section>
+<section id="t-apps" class="tab"><div class="card glass"><h2>Connectors</h2><p class="muted">Keys are stored encrypted and never shown. Write tools still ask for confirmation in chat.</p><div id="appList"></div></div></section>
+<section id="t-code" class="tab">
+  <div class="card glass"><div class="row2"><select id="fileSel"></select><button id="restartBtn" class="btn warn">Restart bot</button></div>
+    <div id="editorWrap"><textarea id="editor"></textarea></div>
+    <div class="row2"><button id="saveBtn" class="btn">Save (backup + check)</button><select id="bkSel"><option value="">Revert to backup…</option></select></div>
+    <p id="codeMsg" class="muted"></p></div>
+</section>
+<section id="t-logs" class="tab"><div class="card glass"><div class="row2"><h2>kairo-web journal (last 200)</h2><button id="logBtn" class="btn ghost sm">Refresh</button></div><pre id="logs" class="pre tall mono"></pre></div></section>
+</main>
+<dialog id="reauth" class="glass"><form method="dialog"><h2>Confirm it's you</h2><p class="muted">Enter the owner password to edit code or restart.</p><input id="raPw" type="password" autocomplete="current-password" placeholder="Owner password"><p id="raErr" class="err"></p><div class="row2"><button value="cancel" class="btn ghost">Cancel</button><button id="raGo" value="ok" class="btn">Confirm</button></div></form></dialog>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.js"></script><script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/javascript/javascript.js"></script><script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/css/css.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/xml/xml.js"></script><script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/htmlmixed/htmlmixed.js"></script><script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/markdown/markdown.js"></script><script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/shell/shell.js"></script>
+<script src="/admin.js?v=1"></script>
+</body></html>
